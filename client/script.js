@@ -21,7 +21,7 @@
 
     const submitBtnText = btn.textContent;
     btn.disabled = true;
-    btn.textContent = 'Enviando...';
+    btn.textContent = 'Entrando...';
 
     const data = {
       email: form.email.value.trim(),
@@ -41,36 +41,58 @@
     }
 
     try {
-      const res = await fetch('/usuarios', {
+      // Fazer login
+      const res = await fetch('http://localhost:3000/api/usuarios/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
 
       if (res.ok) {
-        // cadastro realizado com sucesso -> volta para index
-        window.location.href = 'index.html';
+        const resposta = await res.json();
+
+        // Salvar token no localStorage
+        if (resposta.dados && resposta.dados.token) {
+          localStorage.setItem('token', resposta.dados.token);
+          console.log('✓ Login realizado com sucesso!');
+
+          // Redirecionar para dashboard
+          setTimeout(() => {
+            window.location.href = './dashboard.html';
+          }, 500);
+        } else {
+          showFormMessage('Erro: Token não recebido', 'error');
+        }
         return;
       }
 
-      let errMsg = 'Erro ao cadastrar. Tente novamente.';
+      // Login falhou
+      let errMsg = 'Erro ao fazer login. Tente novamente.';
       try {
         const err = await res.json();
-        if (err && err.message) errMsg = err.message;
+        if (err && err.mensagem) {
+          errMsg = err.mensagem;
+        } else if (err && err.message) {
+          errMsg = err.message;
+        }
       } catch (err) {
         // sem corpo JSON
       }
 
       showFormMessage(errMsg, 'error');
     } catch (err) {
-      // Falha de rede / backend não disponível: faz fallback local
-      console.warn('Falha ao contatar backend:', err);
-      localStorage.setItem('pendingCadastro', JSON.stringify(data));
-      showFormMessage('Backend indisponível — dados salvos localmente.', 'warning');
-      setTimeout(() => window.location.href = 'index.html', 1200);
+      // Falha de rede / backend não disponível
+      console.error('Erro ao conectar:', err);
+      showFormMessage('Erro ao conectar com o servidor. Verifique sua conexão.', 'error');
     } finally {
       btn.disabled = false;
       btn.textContent = submitBtnText;
     }
   });
+
+  // Se já está logado, redirecionar para dashboard
+  if (localStorage.getItem('token')) {
+    window.location.href = './dashboard.html';
+  }
 })();
+

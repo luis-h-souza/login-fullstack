@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="assets/laplace.svg" alt="Logo" class="sidebar-logo">
+        <div class="sidebar-user">
+          <div class="sidebar-user-name" id="userName">Carregando...</div>
+          <div class="sidebar-user-email" id="userEmail">email@example.com</div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a href="#" class="active" data-section="home">
+            📊 Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="profile">
+            👤 Perfil
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="settings">
+            ⚙️ Configurações
+          </a>
+        </li>
+      </ul>
+
+      <button class="logout-btn" id="logoutBtn">🚪 Sair</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <h1 class="welcome-message">Bem vindo, <span id="firstName">Usuário</span>! 👋</h1>
+        <div id="dateTime"></div>
+      </div>
+
+      <!-- Home Section -->
+      <section id="home-section">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">📅 Data de Cadastro</div>
+            <div class="card-value" id="signupDate">--/--/----</div>
+            <div class="card-info">Desde quando você está conosco</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">✅ Status da Conta</div>
+            <div class="card-value" id="accountStatus">Ativa</div>
+            <div class="card-info">Sua conta está funcionando normalmente</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">🔐 Segurança</div>
+            <div class="card-value">Forte</div>
+            <div class="card-info">Token JWT válido e ativo</div>
+          </div>
+        </div>
+
+        <div class="user-info-card">
+          <h3>Informações da Conta</h3>
+          <div class="info-row">
+            <span class="info-label">Nome Completo:</span>
+            <span class="info-value" id="fullName">--</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Email:</span>
+            <span class="info-value" id="email">--</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Tipo de Conta:</span>
+            <span class="info-value" id="accountType">Usuário Padrão</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Tema:</span>
+            <span class="info-value" id="theme">Sistema</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Section -->
+      <section id="profile-section" style="display: none;">
+        <div class="user-info-card">
+          <h2>Meu Perfil</h2>
+          <p>Gerencie suas informações pessoais aqui.</p>
+
+          <div>
+            <label>Nome Completo</label>
+            <input type="text" id="editName" placeholder="Seu nome completo">
+
+            <label style="margin-top: 1rem;">Email</label>
+            <input type="email" id="editEmail" placeholder="seu.email@example.com" disabled>
+            <small>Para alterar email, contate o suporte</small>
+
+            <button style="margin-top: 1.5rem;">Salvar Alterações</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="settings-section" style="display: none;">
+        <div class="user-info-card">
+          <h2>Configurações</h2>
+
+          <h3 style="margin-top: 1.5rem;">Preferências</h3>
+
+          <div style="margin: 1rem 0; padding: 1rem; background: var(--input-bg); border-radius: 0.5rem;">
+            <label style="display: flex; align-items: center; cursor: pointer;">
+              <input type="checkbox" id="themeToggle" style="margin-right: 0.75rem; width: 18px; height: 18px;">
+              <span>Modo Escuro (em breve)</span>
+            </label>
+          </div>
+
+          <div style="margin: 1rem 0; padding: 1rem; background: var(--input-bg); border-radius: 0.5rem;">
+            <label style="display: flex; align-items: center; cursor: pointer;">
+              <input type="checkbox" checked style="margin-right: 0.75rem; width: 18px; height: 18px;">
+              <span>Notificações por Email</span>
+            </label>
+          </div>
+
+          <h3 style="margin-top: 1.5rem;">Segurança</h3>
+
+          <button style="margin-top: 1rem;">Alterar Senha</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./dashboard.js"></script>
+</body>
+</html>
