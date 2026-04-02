@@ -1,4 +1,13 @@
 const nodemailer = require("nodemailer");
+const fs = require("fs");
+const path = require("path");
+
+
+// Converte a imagem para base64 uma única vez ao carregar o módulo
+const imagemPath = path.join(__dirname, "assets/familia-background.png");
+const imagemBase64 = fs.existsSync(imagemPath)
+? `data:image/png;base64,${fs.readFileSync(imagemPath).toString("base64")}`
+: "";
 
 const emailConfig = {
   host: process.env.EMAIL_HOST,
@@ -14,6 +23,12 @@ const emailConfig = {
 };
 
 const transporter = nodemailer.createTransport(emailConfig);
+
+const headerEmail = () => `
+  <td align="center" valign="center" style="text-align:center; padding: 40px">
+    <img alt="Logo" src="${imagemBase64}" style="max-width: 200px;" />
+  </td>
+`;
 
 module.exports = {
   transporter,
@@ -33,11 +48,7 @@ module.exports = {
                     <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:0 auto; padding:0; max-width:600px">
                         <tbody>
                             <tr>
-                                <td align="center" valign="center" style="text-align:center; padding: 40px">
-                                    <a href="https://keenthemes.com" rel="noopener" target="_blank">
-                                        <img alt="Logo" src="../../assets/media/logos/mail.svg" />
-                                    </a>
-                                </td>
+                                ${headerEmail()}
                             </tr>
                             <tr>
                                 <td align="left" valign="center">
@@ -77,11 +88,7 @@ module.exports = {
                     <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:0 auto; padding:0; max-width:600px">
                         <tbody>
                             <tr>
-                                <td align="center" valign="center" style="text-align:center; padding: 40px">
-                                    <a href="https://keenthemes.com" rel="noopener" target="_blank">
-                                        <img alt="Logo" src="../../assets/media/logos/mail.svg" />
-                                    </a>
-                                </td>
+                                ${headerEmail()}
                             </tr>
                             <tr>
                                 <td align="left" valign="center">
@@ -123,11 +130,7 @@ module.exports = {
                     <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:0 auto; padding:0; max-width:600px">
                         <tbody>
                             <tr>
-                                <td align="center" valign="center" style="text-align:center; padding: 40px">
-                                    <a href="https://keenthemes.com" rel="noopener" target="_blank">
-                                        <img alt="Logo" src="/assets/media/logos/mail.svg" />
-                                    </a>
-                                </td>
+                                ${headerEmail()}
                             </tr>
                             <tr>
                                 <td align="left" valign="center">
@@ -169,11 +172,7 @@ module.exports = {
                     <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:0 auto; padding:0; max-width:600px">
                         <tbody>
                             <tr>
-                                <td align="center" valign="center" style="text-align:center; padding: 40px">
-                                    <a href="https://keenthemes.com" rel="noopener" target="_blank">
-                                        <img alt="Logo" src="/assets/media/logos/mail.svg" />
-                                    </a>
-                                </td>
+                                ${headerEmail()}
                             </tr>
                             <tr>
                                 <td align="left" valign="center">

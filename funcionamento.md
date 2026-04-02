@@ -27,7 +27,7 @@
 
 <a id="middleware"></a>
 
-#### O arquivo `middleware.js` contém **3 middlewares de segurança** para autenticação e autorização. Vou explicar cada um:
+#### O arquivo `middleware.js` contém **3 middlewares de segurança** para autenticação e autorização.
 
 ## 1. `configurarMiddleware`
 Configura as ferramentas básicas da aplicação:
@@ -635,6 +635,8 @@ Exemplos onde é crítico:
 **Em resumo**: Utilitário que encapsula transações do banco, garantindo que múltiplas operações succedem ou falham juntas, mantendo consistência dos dados.
 
 <br><hr><br>
+
+<a id="cript"></a>
 
 ### O arquivo `cript.js` é um **utilitário de criptografia e segurança**. Implementa funções para hashing de senhas e gerenciamento de JWT.
 
@@ -1575,7 +1577,3 @@ cadastrarUsuario: async (req, res) => {
 **Em resumo**: Arquivo que fornece 6 funções para padronizar respostas HTTP (5 para erros, 1 para sucesso), garantindo que toda API retorne JSON estruturado com `sucesso`, `mensagem` e `dados` opcionais.
 
 <br><hr><br>
-
-<a id=""></a>
-
-###

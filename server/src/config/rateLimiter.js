@@ -1,9 +1,14 @@
-const rateLimit = require('express-rate-limit');
+const { default: rateLimit, ipKeyGenerator } = require('express-rate-limit');
 const { RedisStore } = require('rate-limit-redis');
 const Redis = require('ioredis');
 const { registrarViolacao } = require('../api/usuarios/usuariosController');
 
-const redisClient = new Redis();
+const redisClient = new Redis({
+  host: process.env.REDIS_HOST || '127.0.0.1',
+  port: process.env.REDIS_PORT || 6379,
+  password: process.env.REDIS_PASSWORD || undefined,
+  retryStrategy: (times) => Math.min(times * 50, 2000)
+});
 
 const limitarRequisicoesPublico = rateLimit({
   store: new RedisStore({
@@ -13,7 +18,7 @@ const limitarRequisicoesPublico = rateLimit({
   max: 20,                  // Máximo de 10 requisições nessa janela
   standardHeaders: true,
   legacyHeaders: false,
-  keyGenerator: (req) => req.ip,
+  keyGenerator: ipKeyGenerator,
   handler: async (req, res, next, optoins) => {
     const ip = req.ip;
     const key = `ratelimit:violacoes:${ip}`;
