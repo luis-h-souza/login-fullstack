@@ -110,6 +110,22 @@ const ativarUsuario = async (usuarioId) => {
 
 
 /**
+ * Reativa um usuário previamente desativado.
+ *
+ * @param {number} usuarioId - Id do usuário.
+ * @returns {object} Dados da reativação.
+ */
+const reativarUsuario = async (usuarioId) => {
+  return executarTransacao(async (trx) => {
+    await trx('usuarios')
+      .where({ id: usuarioId })
+      .update({ ativo: 1 });
+
+    return { status: 200, mensagem: "Usuário reativado com sucesso!" };
+  }, "Erro interno em reativar usuário.");
+};
+
+/**
  * Desativa um usuário.
  *
  * @param {number} usuarioId - Id do usuário.
@@ -330,6 +346,7 @@ module.exports = {
   criarUsuario,
   atualizarUsuario,
   ativarUsuario,
+  reativarUsuario,
   desativarUsuario,
   deletarUsuario,
   buscarPorToken,

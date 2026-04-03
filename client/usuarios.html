@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuarios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="assets/laplace.svg" alt="Logo" class="sidebar-logo">
+        <div class="sidebar-user">
+          <div class="sidebar-user-name" id="userName">Carregando...</div>
+          <div class="sidebar-user-email" id="userEmail">--</div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a href="./dashboard.html">Dashboard</a>
+        </li>
+        <li>
+          <a href="./usuarios.html" class="active">Usuarios</a>
+        </li>
+      </ul>
+
+      <button class="logout-btn" id="logoutBtn">Sair</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <h1 class="welcome-message">Usuarios Cadastrados</h1>
+        <div id="dateTime"></div>
+      </div>
+
+      <!-- Barra de pesquisa -->
+      <div class="user-info-card" style="margin-bottom: 1.5rem;">
+        <div class="search-bar" id="searchBar">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Pesquisar por ID ou e-mail..."
+            autocomplete="off"
+          >
+          <span id="searchCount" class="search-count"></span>
+        </div>
+      </div>
+
+      <!-- Tabela de usuarios -->
+      <div class="user-info-card">
+        <div id="tableContainer">
+          <p style="color: var(--text-gray); text-align: center; padding: 2rem;">Carregando usuarios...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./api.js"></script>
+  <script src="./usuarios.js"></script>
+</body>
+</html>

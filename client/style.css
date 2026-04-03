@@ -481,6 +481,8 @@ body.dashboard-page {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   background: white;
   padding: 1.5rem 2rem;
   border-radius: 0.5rem;
@@ -620,16 +622,21 @@ body.dashboard-page {
   border: none;
   border-radius: 0.5rem;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 400;
   font-family: 'Poppins', sans-serif;
   font-size: 0.9rem;
+  letter-spacing: 0.03rem;
   transition: all 0.3s ease;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 .user-info-card button:hover {
-  background: var(--primary-light);
+  background: var(--primary-lighter);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.delete {
+  color: var(--error)!important;
 }
 
 section {
@@ -641,6 +648,7 @@ section {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -736,5 +744,251 @@ section {
 
   .dashboard-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ================================
+   CARD LINK
+================================ */
+
+.card-link {
+  color: var(--text-gray);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.card-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* ================================
+   PÁGINA DE USUARIOS — PESQUISA
+================================ */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search-bar input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  background: var(--input-bg);
+  color: var(--secondary);
+  outline: none;
+  transition: 0.25s;
+}
+
+.search-bar input:focus {
+  border-color: var(--text);
+  box-shadow: rgba(99, 99, 99, 0.2) 0 1px 4px 0;
+}
+
+.search-count {
+  font-size: 0.85rem;
+  color: var(--text-gray);
+  white-space: nowrap;
+}
+
+/* ================================
+   TABELA DE USUARIOS
+================================ */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.users-table thead tr {
+  background: var(--input-bg);
+  border-bottom: 2px solid var(--border);
+}
+
+.users-table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.users-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.users-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.users-table tbody tr:hover td {
+  background: var(--input-bg);
+}
+
+/* ================================
+   BADGES DE STATUS / TIPO
+================================ */
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-admin {
+  background: #e8f0fe;
+  color: #1a56db;
+}
+
+.badge-user {
+  background: var(--input-bg);
+  color: var(--text-gray);
+}
+
+.badge-active {
+  background: #e6f7ea;
+  color: #19692b;
+}
+
+.badge-inactive {
+  background: #fff6e5;
+  color: #7a5b00;
+}
+
+.badge-banned {
+  background: #fff2f2;
+  color: var(--error);
+}
+
+/* ================================
+  BOTÕES DE AÇÃO DA TABELA
+================================ */
+
+.acoes-cell {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.35rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+  line-height: 1.4;
+}
+
+.btn-action svg {
+  flex-shrink: 0;
+}
+
+.btn-action:active {
+  transform: scale(0.96);
+}
+
+.btn-deactivate {
+  background: #fff8ec;
+  color: #92620a;
+  border: 1px solid #f5d48a;
+}
+
+.btn-deactivate:hover {
+  background: #fdecc8;
+  box-shadow: 0 1px 4px rgba(146, 98, 10, 0.15);
+}
+
+.btn-reactivate {
+  background: #f0faf2;
+  color: #19692b;
+  border: 1px solid #a8ddb4;
+}
+
+.btn-reactivate:hover {
+  background: #d8f0dc;
+  box-shadow: 0 1px 4px rgba(25, 105, 43, 0.15);
+}
+
+.btn-delete {
+  background: #fff4f4;
+  color: #c03135;
+  border: 1px solid #f5b8ba;
+}
+
+.btn-delete:hover {
+  background: #ffe4e4;
+  box-shadow: 0 1px 4px rgba(192, 49, 53, 0.15);
+}
+
+/* ================================
+  TOAST FLUTUANTE
+================================ */
+
+.toast-flutuante {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  min-width: 280px;
+  max-width: 420px;
+  box-shadow: rgba(0, 0, 0, 0.12) 0 4px 12px;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .search-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+
+  .users-table th,
+  .users-table td {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .toast-flutuante {
+    left: 1rem;
+    right: 1rem;
+    min-width: unset;
   }
 }

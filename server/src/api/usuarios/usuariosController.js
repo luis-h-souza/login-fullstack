@@ -321,7 +321,7 @@ const atualizarUsuario = async (req, res) => {
       }
 
       const dados = await usuariosService.buscarUsuario(id);
-      const senhaValida = await compararHash(dadosUsuario.senhaAtual, dados.senhaHash);
+      const senhaValida = await compararHash(dadosUsuario.usuario.senhaAtual, dados.senhaHash);
       if (!senhaValida) {
         return resErroValidacao(res, "Senha inválida.");
       }
@@ -389,6 +389,34 @@ const ativarUsuario = async (req, res) => {
     resSucesso(res, resultado.mensagem, resultado.status);
   } catch (erro) {
     resErroServer(res, trataErro(erro, "Erro ao ativar a conta."));
+  }
+};
+
+/**
+ * Função responsável por reativar um usuário previamente desativado (admin).
+ */
+const reativarUsuario = async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+
+    if (isNaN(id) || !Number.isInteger(id)) {
+      return resErroClient(res, "ID inválido! Deve ser um número inteiro.");
+    }
+
+    const usuarioLogado = req.user;
+
+    if (!usuarioLogado.admin) {
+      return resErroClient(res, "Acesso negado. Apenas administradores podem reativar usuários.", 403);
+    }
+
+    const resultado = await usuariosService.reativarUsuario(id);
+    if (resultado.erro) {
+      return resErroServer(res, resultado.mensagem);
+    }
+
+    resSucesso(res, resultado.mensagem, resultado.status);
+  } catch (erro) {
+    resErroServer(res, trataErro(erro, "Erro ao reativar o usuário."));
   }
 };
 
@@ -648,6 +676,7 @@ module.exports = {
   criarUsuario,
   atualizarUsuario,
   ativarUsuario,
+  reativarUsuario,
   desativarUsuario,
   deletarUsuario,
   gerarNovoTokenUsuario,

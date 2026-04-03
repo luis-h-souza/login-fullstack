@@ -16,6 +16,7 @@ module.exports = app => {
   app.get('/usuarios/:id', middlewareAutenticacao, usuariosController.buscarUsuario);
   app.put('/usuarios/:id', middlewareAutenticacao, usuariosController.atualizarUsuario);
   app.patch('/usuarios/:id/desativar', middlewareAutenticacao, usuariosController.desativarUsuario);
+  app.patch('/usuarios/:id/reativar', middlewareAutenticacao, middlewareUsuarioAdmin, usuariosController.reativarUsuario);
   app.delete('/usuarios/:id', middlewareAutenticacao, middlewareUsuarioAdmin, usuariosController.deletarUsuario);
   app.post('/usuarios/logout', middlewareAutenticacao, usuariosController.logoutUsuario);
 }

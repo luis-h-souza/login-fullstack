@@ -109,8 +109,27 @@ async function carregarDadosUsuario() {
     document.getElementById('editSobreNome').value = usuario.sobreNome;
     document.getElementById('editEmail').value = usuario.email;
 
+    // Card de total de usuários — visível apenas para admin
+    if (usuario.usuarioAdmin) {
+      carregarTotalUsuarios();
+    }
+
   } catch (_) {
     mostrarMensagem('Erro ao carregar dados do usuário.', 'error');
+  }
+}
+
+async function carregarTotalUsuarios() {
+  document.getElementById('adminCard').style.display = 'block';
+
+  try {
+    const { ok, data } = await Api.listarUsuarios();
+    if (ok) {
+      const total = data.dados.usuarios?.length ?? 0;
+      document.getElementById('totalUsuarios').textContent = total;
+    }
+  } catch (_) {
+    document.getElementById('totalUsuarios').textContent = '--';
   }
 }
 
@@ -121,8 +140,8 @@ async function carregarDadosUsuario() {
 function configurarEventos() {
   document.getElementById('logoutBtn').addEventListener('click', logout);
 
-  // Navegação da sidebar
-  document.querySelectorAll('.sidebar-menu a').forEach(link => {
+  // Navegação da sidebar — apenas links com data-section (sem href externo)
+  document.querySelectorAll('.sidebar-menu a[data-section]').forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));

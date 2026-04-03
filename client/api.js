@@ -49,5 +49,17 @@
 
     redefinirSenha: (token, email, senha) =>
       requisicao('/usuarios/nova-senha', { method: 'POST', body: { token, email, senha } }),
+
+    listarUsuarios: () =>
+      requisicao('/usuarios', { autenticado: true }),
+
+    desativarUsuario: (id) =>
+      requisicao(`/usuarios/${id}/desativar`, { method: 'PATCH', autenticado: true }),
+
+    reativarUsuario: (id) =>
+      requisicao(`/usuarios/${id}/reativar`, { method: 'PATCH', autenticado: true }),
+
+    deletarUsuario: (id) =>
+      requisicao(`/usuarios/${id}`, { method: 'DELETE', autenticado: true }),
   };
 })();

@@ -37,6 +37,11 @@
             Configuracoes
           </a>
         </li>
+        <li>
+          <a href="./usuarios.html">
+            Usuarios
+          </a>
+        </li>
       </ul>
 
       <button class="logout-btn" id="logoutBtn">Sair</button>
@@ -68,6 +73,12 @@
             <div class="card-header">Seguranca</div>
             <div class="card-value">JWT</div>
             <div class="card-info">Token de sessao ativo</div>
+          </div>
+
+          <div class="card admin-card" id="adminCard" style="display: none;">
+            <div class="card-header">Usuarios Cadastrados</div>
+            <div class="card-value" id="totalUsuarios">--</div>
+            <div class="card-info"><a href="./usuarios.html" class="card-link">Ver todos os usuarios</a></div>
           </div>
         </div>
 
