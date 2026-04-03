@@ -1,67 +1,67 @@
 // ================================
-// VERIFICAÇÃO DE AUTENTICAÇÃO
+// INICIALIZAÇÃO
 // ================================
 
-// Verificar se usuário está autenticado ao carregar a página
 document.addEventListener('DOMContentLoaded', () => {
-  verificarAutenticacao();
-  carregarDadosUsuario();
+  if (!verificarAutenticacao()) return;
   configurarEventos();
   atualizarDataHora();
   setInterval(atualizarDataHora, 1000);
+  carregarDadosUsuario();
 });
 
-function verificarAutenticacao() {
-  const token = localStorage.getItem('token');
+// ================================
+// AUTENTICAÇÃO
+// ================================
 
-  if (!token) {
-    console.warn('Sem token de autenticação. Redirecionando para login...');
-    window.location.href = './index.html';
-    return;
-  }
-
-  // Decodificar e verificar se o token não está expirado
-  try {
-    const decoded = parseJwt(token);
-
-    if (!decoded || !decoded.exp) {
-      console.error('Token inválido');
-      localStorage.removeItem('token');
-      window.location.href = './index.html';
-      return;
-    }
-
-    // Verificar se token já expirou
-    const agora = Math.floor(Date.now() / 1000);
-    if (decoded.exp < agora) {
-      console.error('Token expirado');
-      localStorage.removeItem('token');
-      window.location.href = './index.html';
-      return;
-    }
-
-    console.log('✓ Usuário autenticado:', decoded);
-  } catch (erro) {
-    console.error('Erro ao decodificar token:', erro);
-    localStorage.removeItem('token');
-    window.location.href = './index.html';
-  }
-}
-
-// Função para decodificar JWT (sem validar assinatura)
 function parseJwt(token) {
   try {
-    const base64Url = token.split('.')[1];
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-    const jsonPayload = decodeURIComponent(atob(base64).split('').map(char => {
-      return '%' + ('00' + char.charCodeAt(0).toString(16)).slice(-2);
-    }).join(''));
-    return JSON.parse(jsonPayload);
-  } catch (erro) {
-    console.error('Erro ao fazer parse do JWT:', erro);
+    const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(decodeURIComponent(
+      atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')
+    ));
+  } catch (_) {
     return null;
   }
 }
+
+function verificarAutenticacao() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.href = './index.html';
+    return false;
+  }
+
+  const decoded = parseJwt(token);
+  if (!decoded?.exp) {
+    localStorage.removeItem('token');
+    window.location.href = './index.html';
+    return false;
+  }
+
+  if (decoded.exp < Math.floor(Date.now() / 1000)) {
+    localStorage.removeItem('token');
+    window.location.href = './index.html';
+    return false;
+  }
+
+  return true;
+}
+
+// Verificação periódica de expiração do token
+setInterval(() => {
+  const token = localStorage.getItem('token');
+  if (!token) return;
+
+  const decoded = parseJwt(token);
+  if (!decoded?.exp) return;
+
+  const restante = decoded.exp - Math.floor(Date.now() / 1000);
+  if (restante < 60) {
+    mostrarMensagem('Sua sessão está expirando. Você será desconectado em breve.', 'warning');
+    setTimeout(logout, 5000);
+  }
+}, 60000);
 
 // ================================
 // CARREGAR DADOS DO USUÁRIO
@@ -69,48 +69,48 @@ function parseJwt(token) {
 
 async function carregarDadosUsuario() {
   const token = localStorage.getItem('token');
+  const decoded = parseJwt(token);
 
-  if (!token) {
-    window.location.href = './index.html';
-    return;
-  }
+  // Preencher sidebar com email enquanto carrega
+  document.getElementById('userEmail').textContent = decoded.email;
 
   try {
-    const decoded = parseJwt(token);
+    const { ok, data } = await Api.buscarUsuario(decoded.id);
 
-    if (!decoded) {
-      throw new Error('Token inválido');
+    if (!ok) {
+      if (data?.mensagem) mostrarMensagem(data.mensagem, 'error');
+      return;
     }
 
-    // Atualizar UI com dados do token
-    const nome = decoded.nome || 'Usuário';
-    const email = decoded.email || 'email@example.com';
-    const nomeCompleto = decoded.nomeCompleto || nome;
-    const isAdmin = decoded.isAdmin || false;
+    const usuario = data.dados.usuario;
+    const nomeCompleto = `${usuario.nome} ${usuario.sobreNome}`;
 
     // Sidebar
     document.getElementById('userName').textContent = nomeCompleto;
-    document.getElementById('userEmail').textContent = email;
-    document.getElementById('firstName').textContent = nome.split(' ')[0];
+    document.getElementById('userEmail').textContent = usuario.email;
+    document.getElementById('firstName').textContent = usuario.nome;
 
-    // Seção Home
+    // Seção Home — informações da conta
     document.getElementById('fullName').textContent = nomeCompleto;
-    document.getElementById('email').textContent = email;
-    document.getElementById('accountType').textContent = isAdmin ? 'Administrador' : 'Usuário Padrão';
+    document.getElementById('email').textContent = usuario.email;
+    document.getElementById('accountType').textContent = usuario.usuarioAdmin ? 'Administrador' : 'Usuário Padrão';
+    document.getElementById('accountStatus').textContent = usuario.ativo ? 'Ativa' : 'Inativa';
+    document.getElementById('theme').textContent = {
+      system: 'Sistema', light: 'Claro', dark: 'Escuro'
+    }[usuario.tema] || usuario.tema;
 
-    // Edição de Perfil
-    document.getElementById('editName').value = nomeCompleto;
-    document.getElementById('editEmail').value = email;
+    if (usuario.dataCadastro) {
+      document.getElementById('signupDate').textContent =
+        new Date(usuario.dataCadastro).toLocaleDateString('pt-BR');
+    }
 
-    // Data de cadastro (usar data atual como exemplo)
-    const hoje = new Date();
-    const dataFormatada = hoje.toLocaleDateString('pt-BR');
-    document.getElementById('signupDate').textContent = dataFormatada;
+    // Seção Perfil — campos de edição
+    document.getElementById('editNome').value = usuario.nome;
+    document.getElementById('editSobreNome').value = usuario.sobreNome;
+    document.getElementById('editEmail').value = usuario.email;
 
-    console.log('✓ Dados do usuário carregados com sucesso');
-  } catch (erro) {
-    console.error('Erro ao carregar dados:', erro);
-    mostrarErro('Erro ao carregar dados do usuário');
+  } catch (_) {
+    mostrarMensagem('Erro ao carregar dados do usuário.', 'error');
   }
 }
 
@@ -119,37 +119,27 @@ async function carregarDadosUsuario() {
 // ================================
 
 function configurarEventos() {
-  // Botão de Logout
   document.getElementById('logoutBtn').addEventListener('click', logout);
 
-  // Links do menu sidebar
+  // Navegação da sidebar
   document.querySelectorAll('.sidebar-menu a').forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-
-      // Remover classe active de todos
-      document.querySelectorAll('.sidebar-menu a').forEach(a => {
-        a.classList.remove('active');
-      });
-
-      // Adicionar class active ao clicado
+      document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
       link.classList.add('active');
+      mostrarSecao(link.dataset.section);
 
-      // Mostrar a seção correspondente
-      const section = link.dataset.section;
-      mostrarSecao(section);
-    });
-  });
-
-  // Fechar menu mobile ao clicar em um link
-  document.querySelectorAll('.sidebar-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-      const sidebar = document.querySelector('.sidebar');
       if (window.innerWidth <= 768) {
-        sidebar.classList.remove('active');
+        document.querySelector('.sidebar').classList.remove('active');
       }
     });
   });
+
+  // Formulário de edição de perfil
+  document.getElementById('perfilForm').addEventListener('submit', salvarPerfil);
+
+  // Formulário de alteração de senha
+  document.getElementById('senhaForm').addEventListener('submit', alterarSenha);
 }
 
 // ================================
@@ -157,15 +147,91 @@ function configurarEventos() {
 // ================================
 
 function mostrarSecao(secao) {
-  // Ocultar todas as seções
-  document.querySelectorAll('main > section').forEach(section => {
-    section.style.display = 'none';
-  });
+  document.querySelectorAll('main > section').forEach(s => s.style.display = 'none');
+  const el = document.getElementById(`${secao}-section`);
+  if (el) el.style.display = 'block';
+}
 
-  // Mostrar a seção solicitada
-  const secaoElement = document.getElementById(`${secao}-section`);
-  if (secaoElement) {
-    secaoElement.style.display = 'block';
+// ================================
+// SALVAR PERFIL
+// ================================
+
+async function salvarPerfil(e) {
+  e.preventDefault();
+  const btn = document.getElementById('salvarPerfilBtn');
+  const token = localStorage.getItem('token');
+  const decoded = parseJwt(token);
+
+  const textoOriginal = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Salvando...';
+
+  const dados = {
+    operacao: 'editar',
+    nome: document.getElementById('editNome').value.trim(),
+    sobreNome: document.getElementById('editSobreNome').value.trim(),
+  };
+
+  try {
+    const { ok, data } = await Api.atualizarUsuario(decoded.id, dados);
+
+    if (ok) {
+      mostrarMensagemSecao('profile', data?.mensagem || 'Perfil atualizado com sucesso!', 'success');
+      await carregarDadosUsuario();
+    } else {
+      mostrarMensagemSecao('profile', data?.mensagem || 'Erro ao salvar perfil.', 'error');
+    }
+  } catch (_) {
+    mostrarMensagemSecao('profile', 'Erro ao conectar com o servidor.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = textoOriginal;
+  }
+}
+
+// ================================
+// ALTERAR SENHA
+// ================================
+
+async function alterarSenha(e) {
+  e.preventDefault();
+  const btn = document.getElementById('alterarSenhaBtn');
+  const token = localStorage.getItem('token');
+  const decoded = parseJwt(token);
+
+  const senhaAtual = document.getElementById('senhaAtual').value;
+  const novaSenha = document.getElementById('novaSenha').value;
+  const confirmarSenha = document.getElementById('confirmarSenha').value;
+
+  if (novaSenha !== confirmarSenha) {
+    mostrarMensagemSecao('settings', 'As senhas não coincidem.', 'error');
+    return;
+  }
+
+  const textoOriginal = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Alterando...';
+
+  const dados = {
+    operacao: 'editarSenha',
+    senhaAtual,
+    senha: novaSenha,
+  };
+
+  try {
+    const { ok, data } = await Api.atualizarUsuario(decoded.id, dados);
+
+    if (ok) {
+      document.getElementById('senhaForm').reset();
+      mostrarMensagemSecao('settings', 'Senha alterada com sucesso!', 'success');
+    } else {
+      mostrarMensagemSecao('settings', data?.mensagem || 'Erro ao alterar senha.', 'error');
+    }
+  } catch (_) {
+    mostrarMensagemSecao('settings', 'Erro ao conectar com o servidor.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = textoOriginal;
   }
 }
 
@@ -174,106 +240,55 @@ function mostrarSecao(secao) {
 // ================================
 
 async function logout() {
-  // Perguntar confirmação
-  if (!confirm('Tem certeza que deseja sair?')) {
-    return;
-  }
+  if (!confirm('Tem certeza que deseja sair?')) return;
 
   try {
-    const token = localStorage.getItem('token');
+    await Api.logout();
+  } catch (_) { /* continuar mesmo com erro */ }
 
-    // Opcional: Informar o servidor que o usuário fez logout
-    // await fetch('http://localhost:3000/api/logout', {
-    //   method: 'POST',
-    //   headers: {
-    //     'Authorization': `Bearer ${token}`,
-    //     'Content-Type': 'application/json'
-    //   }
-    // });
-
-    // Remover token do localStorage
-    localStorage.removeItem('token');
-
-    console.log('✓ Usuário desconectado');
-
-    // Redirecionar para login
-    window.location.href = './index.html';
-  } catch (erro) {
-    console.error('Erro ao fazer logout:', erro);
-
-    // Mesmo com erro, remover token e redirecionar
-    localStorage.removeItem('token');
-    window.location.href = './index.html';
-  }
+  localStorage.removeItem('token');
+  window.location.href = './index.html';
 }
 
 // ================================
-// FUNÇÕES AUXILIARES
+// UTILITÁRIOS
 // ================================
 
 function atualizarDataHora() {
-  const agora = new Date();
-  const opcoes = {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit'
-  };
-
-  const dataHora = agora.toLocaleDateString('pt-BR', opcoes);
-  document.getElementById('dateTime').textContent = dataHora;
+  const el = document.getElementById('dateTime');
+  if (!el) return;
+  el.textContent = new Date().toLocaleDateString('pt-BR', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+    hour: '2-digit', minute: '2-digit'
+  });
 }
 
-function mostrarErro(mensagem) {
+function mostrarMensagem(mensagem, tipo = 'info') {
   const mainContent = document.querySelector('.main-content');
+  const anterior = mainContent.querySelector('.toast-message');
+  if (anterior) anterior.remove();
 
-  // Remover erro anterior se existir
-  const erroExistente = mainContent.querySelector('.form-message');
-  if (erroExistente) {
-    erroExistente.remove();
-  }
+  const div = document.createElement('div');
+  div.className = `form-message ${tipo} toast-message`;
+  div.textContent = mensagem;
+  div.style.marginBottom = '1rem';
+  mainContent.insertBefore(div, mainContent.firstChild);
 
-  // Criar e adicionar novo erro
-  const erroDiv = document.createElement('div');
-  erroDiv.className = 'form-message error';
-  erroDiv.textContent = mensagem;
-
-  mainContent.insertBefore(erroDiv, mainContent.firstChild);
-
-  // Remover após 5 segundos
-  setTimeout(() => {
-    if (erroDiv.parentNode) {
-      erroDiv.remove();
-    }
-  }, 5000);
+  setTimeout(() => { if (div.parentNode) div.remove(); }, 5000);
 }
 
-// ================================
-// VERIFICAÇÃO PERIÓDICA DE TOKEN
-// ================================
+function mostrarMensagemSecao(secao, mensagem, tipo = 'info') {
+  const section = document.getElementById(`${secao}-section`);
+  const anterior = section.querySelector('.form-message');
+  if (anterior) anterior.remove();
 
-// Verificar token a cada minuto
-setInterval(() => {
-  const token = localStorage.getItem('token');
+  const div = document.createElement('div');
+  div.className = `form-message ${tipo}`;
+  div.textContent = mensagem;
+  div.style.marginBottom = '1rem';
+  section.insertBefore(div, section.firstChild);
 
-  if (token) {
-    const decoded = parseJwt(token);
-    if (decoded && decoded.exp) {
-      const agora = Math.floor(Date.now() / 1000);
-      const tempoRestante = decoded.exp - agora;
-
-      // Se faltam menos de 1 minuto, redirecionar
-      if (tempoRestante < 60) {
-        console.warn('Token expirará em breve');
-        mostrarErro('Sua sessão está expirando. Por favor, faça login novamente.');
-
-        setTimeout(() => {
-          logout();
-        }, 5000);
-      }
-    }
+  if (tipo !== 'success') {
+    setTimeout(() => { if (div.parentNode) div.remove(); }, 5000);
   }
-}, 60000);
-
+}

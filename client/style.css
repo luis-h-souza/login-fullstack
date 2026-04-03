@@ -277,6 +277,26 @@ body {
   box-shadow: rgba(99, 99, 99, 0.2) 0px 1px 4px 0px;
 }
 
+.text-field select {
+  color: var(--secondary);
+  width: 100%;
+  border: 1px solid var(--border);
+  min-height: 3rem;
+  outline: none;
+  background: var(--input-bg);
+  transition: .25s;
+  border-radius: 0.5rem;
+  padding: 0 1.25rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.text-field select:focus {
+  border: 1px solid var(--text);
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 1px 4px 0px;
+}
+
 /* aside */
 .info-side {
   display: flex;

@@ -30,12 +30,11 @@
                     <div class="error-message">E-mail está em um formato inválido</div>
                 </div>
                 <div class="text-field">
-                    <label for="password">Senha</label>
-                    <input id="password" type="password" name="password" placeholder="Sua senha"
-                        title="Mínimo de 6 caracteres, sendo pelo menos 1 letra, 1 número e 1 símbolo"
-                        pattern="^(?=.*[A-Za-z])(?=.*\d)(?=.*[\W_])[A-Za-z\d\W_]{6,}$" required>
-                    <div class="error-message">Mínimo de 6 caracteres, sendo pelo menos 1 letra, 1 número e 1 símbolo
-                    </div>
+                    <label for="senha">Senha</label>
+                    <input id="senha" type="password" name="senha" placeholder="Sua senha"
+                        title="Mínimo de 8 caracteres, com letra maiúscula, minúscula, número e símbolo (@$!%*#?&)"
+                        pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$" required>
+                    <div class="error-message">Mínimo de 8 caracteres, com maiúscula, minúscula, número e símbolo (@$!%*#?&)</div>
                 </div>
                 <button class="my-form__button" type="submit" id="submitBtn" disabled>
                     Entrar
@@ -43,9 +42,10 @@
                 <div class="my-form__actions">
                     <div class="my-form__row">
                         <span>Não possui conta?</span>
-                        <a href="./cadastrar.html" title="Reset Password">
-                            Cadastrar
-                        </a>
+                        <a href="./cadastrar.html">Cadastrar</a>
+                    </div>
+                    <div class="my-form__row">
+                        <a href="./recuperar-senha.html">Esqueci minha senha</a>
                     </div>
                 </div>
             </form>
@@ -63,6 +63,8 @@
             </div>
         </aside>
     </div>
+    <script src="./api.js"></script>
     <script src="./script.js"></script>
+</body>
 
 </html>

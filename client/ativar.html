@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Ativar Conta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="form-wrapper">
+    <main class="form-side">
+      <a href="./index.html" title="Logo">
+        <img src="assets/laplace.svg" alt="Laplace Logo" class="logo">
+      </a>
+      <div class="my-form" id="statusContainer">
+        <div class="form-welcome-row">
+          <h1>Ativar Conta</h1>
+          <h2>Aguarde enquanto ativamos sua conta...</h2>
+        </div>
+        <div id="statusMsg"></div>
+        <div class="my-form__actions" id="acoes" style="display: none;">
+          <div class="my-form__row">
+            <a href="./index.html">Ir para o login</a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <aside class="info-side">
+      <div class="blockquote-wrapper">
+        <img src="assets/returns.png" alt="Returns" class="returns">
+        <blockquote>
+          Com a Laplace, obtive um desempenho significativamente superior ao do S&P 500 nos últimos três anos.
+        </blockquote>
+        <div class="author">
+          <img src="assets/avatar.png" alt="Avatar" class="avatar">
+          <span class="author-name">@ai_trader</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script src="./api.js"></script>
+  <script src="./ativar.js"></script>
+</body>
+
+</html>

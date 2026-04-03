@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Nova Senha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="form-wrapper">
+    <main class="form-side">
+      <a href="./index.html" title="Logo">
+        <img src="assets/laplace.svg" alt="Laplace Logo" class="logo">
+      </a>
+      <form class="my-form" id="novaSenhaForm">
+        <div class="form-welcome-row">
+          <h1>Nova Senha</h1>
+          <h2>Defina uma nova senha para sua conta.</h2>
+        </div>
+
+        <div class="text-field">
+          <label for="senha">Nova Senha</label>
+          <input id="senha" type="password" name="senha" placeholder="Nova senha"
+            title="Mínimo de 8 caracteres, com letra maiúscula, minúscula, número e símbolo (@$!%*#?&)"
+            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$"
+            minlength="8" maxlength="100" required>
+          <div class="error-message">Mínimo de 8 caracteres, com maiúscula, minúscula, número e símbolo (@$!%*#?&)</div>
+        </div>
+        <div class="text-field">
+          <label for="confirmar">Confirmar Senha</label>
+          <input id="confirmar" type="password" name="confirmar" placeholder="Confirme a nova senha" required>
+          <div class="error-message">As senhas devem ser iguais</div>
+        </div>
+        <button class="my-form__button" type="submit" id="submitBtn" disabled>
+          Redefinir Senha
+        </button>
+        <div class="my-form__actions">
+          <div class="my-form__row">
+            <a href="./index.html">Voltar para o login</a>
+          </div>
+        </div>
+      </form>
+    </main>
+    <aside class="info-side">
+      <div class="blockquote-wrapper">
+        <img src="assets/returns.png" alt="Returns" class="returns">
+        <blockquote>
+          Com a Laplace, obtive um desempenho significativamente superior ao do S&P 500 nos últimos três anos.
+        </blockquote>
+        <div class="author">
+          <img src="assets/avatar.png" alt="Avatar" class="avatar">
+          <span class="author-name">@ai_trader</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script src="./api.js"></script>
+  <script src="./nova-senha.js"></script>
+</body>
+
+</html>

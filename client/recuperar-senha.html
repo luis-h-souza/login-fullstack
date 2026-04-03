@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Recuperar Senha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="form-wrapper">
+    <main class="form-side">
+      <a href="./index.html" title="Logo">
+        <img src="assets/laplace.svg" alt="Laplace Logo" class="logo">
+      </a>
+      <form class="my-form" id="recuperarForm">
+        <div class="form-welcome-row">
+          <h1>Recuperar Senha</h1>
+          <h2>Informe seu e-mail para receber o link de redefinição.</h2>
+        </div>
+
+        <div class="text-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="off" placeholder="email@example.com.br" required>
+          <div class="error-message">E-mail está em um formato inválido</div>
+        </div>
+        <button class="my-form__button" type="submit" id="submitBtn" disabled>
+          Enviar Link
+        </button>
+        <div class="my-form__actions">
+          <div class="my-form__row">
+            <a href="./index.html">Voltar para o login</a>
+          </div>
+        </div>
+      </form>
+    </main>
+    <aside class="info-side">
+      <div class="blockquote-wrapper">
+        <img src="assets/returns.png" alt="Returns" class="returns">
+        <blockquote>
+          Com a Laplace, obtive um desempenho significativamente superior ao do S&P 500 nos últimos três anos.
+        </blockquote>
+        <div class="author">
+          <img src="assets/avatar.png" alt="Avatar" class="avatar">
+          <span class="author-name">@ai_trader</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script src="./api.js"></script>
+  <script src="./recuperar-senha.js"></script>
+</body>
+
+</html>

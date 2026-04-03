@@ -17,35 +17,35 @@
         <img src="assets/laplace.svg" alt="Logo" class="sidebar-logo">
         <div class="sidebar-user">
           <div class="sidebar-user-name" id="userName">Carregando...</div>
-          <div class="sidebar-user-email" id="userEmail">email@example.com</div>
+          <div class="sidebar-user-email" id="userEmail">--</div>
         </div>
       </div>
 
       <ul class="sidebar-menu">
         <li>
           <a href="#" class="active" data-section="home">
-            📊 Dashboard
+            Dashboard
           </a>
         </li>
         <li>
           <a href="#" data-section="profile">
-            👤 Perfil
+            Perfil
           </a>
         </li>
         <li>
           <a href="#" data-section="settings">
-            ⚙️ Configurações
+            Configuracoes
           </a>
         </li>
       </ul>
 
-      <button class="logout-btn" id="logoutBtn">🚪 Sair</button>
+      <button class="logout-btn" id="logoutBtn">Sair</button>
     </aside>
 
     <!-- Main Content -->
     <main class="main-content">
       <div class="top-bar">
-        <h1 class="welcome-message">Bem vindo, <span id="firstName">Usuário</span>! 👋</h1>
+        <h1 class="welcome-message">Bem vindo, <span id="firstName">...</span>!</h1>
         <div id="dateTime"></div>
       </div>
 
@@ -53,26 +53,26 @@
       <section id="home-section">
         <div class="dashboard-grid">
           <div class="card">
-            <div class="card-header">📅 Data de Cadastro</div>
+            <div class="card-header">Data de Cadastro</div>
             <div class="card-value" id="signupDate">--/--/----</div>
             <div class="card-info">Desde quando você está conosco</div>
           </div>
 
           <div class="card">
-            <div class="card-header">✅ Status da Conta</div>
-            <div class="card-value" id="accountStatus">Ativa</div>
-            <div class="card-info">Sua conta está funcionando normalmente</div>
+            <div class="card-header">Status da Conta</div>
+            <div class="card-value" id="accountStatus">--</div>
+            <div class="card-info">Situação atual da sua conta</div>
           </div>
 
           <div class="card">
-            <div class="card-header">🔐 Segurança</div>
-            <div class="card-value">Forte</div>
-            <div class="card-info">Token JWT válido e ativo</div>
+            <div class="card-header">Seguranca</div>
+            <div class="card-value">JWT</div>
+            <div class="card-info">Token de sessao ativo</div>
           </div>
         </div>
 
         <div class="user-info-card">
-          <h3>Informações da Conta</h3>
+          <h3>Informacoes da Conta</h3>
           <div class="info-row">
             <span class="info-label">Nome Completo:</span>
             <span class="info-value" id="fullName">--</span>
@@ -83,11 +83,11 @@
           </div>
           <div class="info-row">
             <span class="info-label">Tipo de Conta:</span>
-            <span class="info-value" id="accountType">Usuário Padrão</span>
+            <span class="info-value" id="accountType">--</span>
           </div>
           <div class="info-row">
             <span class="info-label">Tema:</span>
-            <span class="info-value" id="theme">Sistema</span>
+            <span class="info-value" id="theme">--</span>
           </div>
         </div>
       </section>
@@ -96,50 +96,58 @@
       <section id="profile-section" style="display: none;">
         <div class="user-info-card">
           <h2>Meu Perfil</h2>
-          <p>Gerencie suas informações pessoais aqui.</p>
+          <p>Gerencie suas informacoes pessoais.</p>
 
-          <div>
-            <label>Nome Completo</label>
-            <input type="text" id="editName" placeholder="Seu nome completo">
-
-            <label style="margin-top: 1rem;">Email</label>
-            <input type="email" id="editEmail" placeholder="seu.email@example.com" disabled>
-            <small>Para alterar email, contate o suporte</small>
-
-            <button style="margin-top: 1.5rem;">Salvar Alterações</button>
-          </div>
+          <form id="perfilForm" style="margin-top: 1.5rem;">
+            <div class="text-field" style="margin-bottom: 1rem;">
+              <label for="editNome">Nome</label>
+              <input type="text" id="editNome" name="editNome" placeholder="Seu nome" maxlength="30" required>
+            </div>
+            <div class="text-field" style="margin-bottom: 1rem;">
+              <label for="editSobreNome">Sobrenome</label>
+              <input type="text" id="editSobreNome" name="editSobreNome" placeholder="Seu sobrenome" maxlength="30" required>
+            </div>
+            <div class="text-field" style="margin-bottom: 1rem;">
+              <label for="editEmail">Email</label>
+              <input type="email" id="editEmail" placeholder="seu.email@example.com" disabled>
+              <small style="color: var(--text-gray); font-size: 0.8rem;">Para alterar o email, contate o suporte.</small>
+            </div>
+            <button type="submit" id="salvarPerfilBtn">Salvar Alteracoes</button>
+          </form>
         </div>
       </section>
 
       <!-- Settings Section -->
       <section id="settings-section" style="display: none;">
         <div class="user-info-card">
-          <h2>Configurações</h2>
+          <h2>Configuracoes</h2>
 
-          <h3 style="margin-top: 1.5rem;">Preferências</h3>
-
-          <div style="margin: 1rem 0; padding: 1rem; background: var(--input-bg); border-radius: 0.5rem;">
-            <label style="display: flex; align-items: center; cursor: pointer;">
-              <input type="checkbox" id="themeToggle" style="margin-right: 0.75rem; width: 18px; height: 18px;">
-              <span>Modo Escuro (em breve)</span>
-            </label>
-          </div>
-
-          <div style="margin: 1rem 0; padding: 1rem; background: var(--input-bg); border-radius: 0.5rem;">
-            <label style="display: flex; align-items: center; cursor: pointer;">
-              <input type="checkbox" checked style="margin-right: 0.75rem; width: 18px; height: 18px;">
-              <span>Notificações por Email</span>
-            </label>
-          </div>
-
-          <h3 style="margin-top: 1.5rem;">Segurança</h3>
-
-          <button style="margin-top: 1rem;">Alterar Senha</button>
+          <h3 style="margin-top: 1.5rem;">Alterar Senha</h3>
+          <form id="senhaForm" style="margin-top: 1rem;">
+            <div class="text-field" style="margin-bottom: 1rem;">
+              <label for="senhaAtual">Senha Atual</label>
+              <input type="password" id="senhaAtual" name="senhaAtual" placeholder="Sua senha atual" required>
+            </div>
+            <div class="text-field" style="margin-bottom: 1rem;">
+              <label for="novaSenha">Nova Senha</label>
+              <input type="password" id="novaSenha" name="novaSenha" placeholder="Nova senha"
+                title="Minimo de 8 caracteres, com maiuscula, minuscula, numero e simbolo (@$!%*#?&)"
+                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$"
+                minlength="8" required>
+              <div class="error-message">Minimo 8 caracteres com maiuscula, minuscula, numero e simbolo (@$!%*#?&)</div>
+            </div>
+            <div class="text-field" style="margin-bottom: 1.5rem;">
+              <label for="confirmarSenha">Confirmar Nova Senha</label>
+              <input type="password" id="confirmarSenha" name="confirmarSenha" placeholder="Confirme a nova senha" required>
+            </div>
+            <button type="submit" id="alterarSenhaBtn">Alterar Senha</button>
+          </form>
         </div>
       </section>
     </main>
   </div>
 
+  <script src="./api.js"></script>
   <script src="./dashboard.js"></script>
 </body>
 </html>

@@ -1,4 +1,10 @@
 (function () {
+  // Se já está logado, redirecionar para dashboard
+  if (localStorage.getItem('token')) {
+    window.location.href = './dashboard.html';
+    return;
+  }
+
   const form = document.getElementById('loginForm');
   const btn = document.getElementById('submitBtn');
 
@@ -6,11 +12,24 @@
     btn.disabled = !form.checkValidity();
   }
 
-  // estado inicial
   updateButton();
-
   form.addEventListener('input', updateButton);
   form.addEventListener('change', updateButton);
+
+  function showFormMessage(text, type = 'info') {
+    const actions = form.querySelector('.my-form__actions');
+    const anterior = actions.querySelector('.form-message');
+    if (anterior) anterior.remove();
+
+    const div = document.createElement('div');
+    div.className = 'form-message ' + type;
+    div.textContent = text;
+    actions.insertBefore(div, actions.firstChild);
+
+    if (type !== 'success') {
+      setTimeout(() => { if (div.parentNode) div.remove(); }, 5000);
+    }
+  }
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -19,80 +38,28 @@
       return;
     }
 
-    const submitBtnText = btn.textContent;
+    const textoOriginal = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Entrando...';
 
-    const data = {
-      email: form.email.value.trim(),
-      password: form.password.value
-    };
-
-    function showFormMessage(text, type = 'info') {
-      const actions = form.querySelector('.my-form__actions');
-      actions.textContent = '';
-      const div = document.createElement('div');
-      div.className = 'form-message ' + type;
-      div.textContent = text;
-      actions.appendChild(div);
-      setTimeout(() => {
-        if (actions.contains(div)) actions.removeChild(div);
-      }, 5000);
-    }
-
     try {
-      // Fazer login
-      const res = await fetch('http://localhost:3000/api/usuarios/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
+      const { ok, data } = await Api.login(
+        form.email.value.trim(),
+        form.senha.value
+      );
 
-      if (res.ok) {
-        const resposta = await res.json();
-
-        // Salvar token no localStorage
-        if (resposta.dados && resposta.dados.token) {
-          localStorage.setItem('token', resposta.dados.token);
-          console.log('✓ Login realizado com sucesso!');
-
-          // Redirecionar para dashboard
-          setTimeout(() => {
-            window.location.href = './dashboard.html';
-          }, 500);
-        } else {
-          showFormMessage('Erro: Token não recebido', 'error');
-        }
+      if (ok && data?.dados?.token) {
+        localStorage.setItem('token', data.dados.token);
+        window.location.href = './dashboard.html';
         return;
       }
 
-      // Login falhou
-      let errMsg = 'Erro ao fazer login. Tente novamente.';
-      try {
-        const err = await res.json();
-        if (err && err.mensagem) {
-          errMsg = err.mensagem;
-        } else if (err && err.message) {
-          errMsg = err.message;
-        }
-      } catch (err) {
-        // sem corpo JSON
-      }
-
-      showFormMessage(errMsg, 'error');
-    } catch (err) {
-      // Falha de rede / backend não disponível
-      console.error('Erro ao conectar:', err);
+      showFormMessage(data?.mensagem || 'Erro ao fazer login. Tente novamente.', 'error');
+    } catch (_) {
       showFormMessage('Erro ao conectar com o servidor. Verifique sua conexão.', 'error');
     } finally {
       btn.disabled = false;
-      btn.textContent = submitBtnText;
+      btn.textContent = textoOriginal;
     }
   });
-
-  // Se já está logado, redirecionar para dashboard
-  if (localStorage.getItem('token')) {
-    window.location.href = './dashboard.html';
-  }
 })();
-
