@@ -1,5 +1,8 @@
 (function () {
-  const BASE_URL = 'http://localhost:3000';
+  // Detectar ambiente: se não for localhost, usar URL de produção
+  const BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:3000'
+    : 'https://seu-backend-url.com'; // ALTERA AQUI PARA URL DO BACKEND EM PRODUÇÃO
 
   async function requisicao(endpoint, { method = 'GET', body, autenticado = false } = {}) {
     const headers = { 'Content-Type': 'application/json' };

@@ -59,6 +59,20 @@ module.exports = {
       console.trace()
     }
     return erroMensagem
+  },
+
+  /**
+   * Retorna a URL base do frontend baseada no ambiente
+   * Em desenvolvimento: primeira URL da lista ORIGEM
+   * Em produção: segunda URL da lista ORIGEM
+   */
+  obterUrlFrontend: () => {
+    const origens = process.env.ORIGEM ? process.env.ORIGEM.split(',') : [];
+    // Detecta produção se NODE_ENV for 'production' ou se estiver rodando em Vercel
+    const isProducao = process.env.NODE_ENV === 'production' ||
+                      process.env.VERCEL === '1' ||
+                      process.env.VERCEL_ENV === 'production';
+    return origens[isProducao ? 1 : 0] || origens[0] || 'http://localhost:5500/client';
   }
 
 }

@@ -1,6 +1,6 @@
 const usuariosService = require('./usuariosService');
 const { validarUsuario, trataErrosSchema } = require('../../schemas/listaSchemas');
-const { estaVazio, trataErro, dataHoraAtual } = require("../../utils/generica");
+const { estaVazio, trataErro, dataHoraAtual, obterUrlFrontend } = require("../../utils/generica");
 const { randomicoUUID, compararHash, decodificarToken } = require("../../utils/cript");
 const { emailCadastro, emailBoasVindas, emailRecuperarSenha, sendEmail } = require("../../utils/mail");
 const { resErroClient, resErroServer, resErroValidacao, resSucesso } = require("../../utils/retornoHttp");
@@ -129,7 +129,7 @@ const emailAtivacao = async (email, idUsuario) => {
     }
 
     // Gerar e enviar o e-mail de ativação
-    const link = `${process.env.ORIGEM}/ativar.html?token=${token}&email=${encodeURIComponent(email)}`;
+    const link = `${obterUrlFrontend()}/ativar.html?token=${token}&email=${encodeURIComponent(email)}`;
     const subject = `${process.env.APP_NOME} - Ativar Conta`;
     const htmlBody = emailCadastro(link);
     await sendEmail(subject, htmlBody, email);
@@ -168,7 +168,7 @@ const emailRedefinicaoSenha = async (email, idUsuario, nomeUsuario) => {
     }
 
     // Gerar e enviar o e-mail de ativação
-    const link = `${process.env.ORIGEM}/nova-senha.html?token=${token}&email=${encodeURIComponent(email)}`;
+    const link = `${obterUrlFrontend()}/nova-senha.html?token=${token}&email=${encodeURIComponent(email)}`;
     const subject = `${process.env.APP_NOME} - Recuperação de senha`;
     const htmlBody = emailRecuperarSenha(nomeUsuario, link);
     await sendEmail(subject, htmlBody, email);
@@ -381,7 +381,7 @@ const ativarUsuario = async (req, res) => {
       return resErroServer(res, resultado.mensagem);
     }
 
-    const link = `${process.env.ORIGEM}/index.html`;
+    const link = `${obterUrlFrontend()}/index.html`;
     const subject = `${process.env.APP_NOME} - Conta Ativada`;
     const htmlBody = emailBoasVindas(tokenInfo.nome, link);
     await sendEmail(subject, htmlBody, email);
