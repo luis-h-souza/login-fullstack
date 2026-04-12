@@ -1,7 +1,3 @@
-// ================================
-// INICIALIZAÇÃO
-// ================================
-
 document.addEventListener('DOMContentLoaded', () => {
   if (!verificarAutenticacao()) return;
   configurarEventos();
@@ -9,10 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(atualizarDataHora, 1000);
   carregarDadosUsuario();
 });
-
-// ================================
-// AUTENTICAÇÃO
-// ================================
 
 function parseJwt(token) {
   try {
@@ -62,10 +54,6 @@ setInterval(() => {
     setTimeout(logout, 5000);
   }
 }, 60000);
-
-// ================================
-// CARREGAR DADOS DO USUÁRIO
-// ================================
 
 async function carregarDadosUsuario() {
   const token = localStorage.getItem('token');
@@ -133,10 +121,6 @@ async function carregarTotalUsuarios() {
   }
 }
 
-// ================================
-// CONFIGURAR EVENTOS
-// ================================
-
 function configurarEventos() {
   document.getElementById('logoutBtn').addEventListener('click', logout);
 
@@ -161,19 +145,11 @@ function configurarEventos() {
   document.getElementById('senhaForm').addEventListener('submit', alterarSenha);
 }
 
-// ================================
-// GERENCIAR SEÇÕES
-// ================================
-
 function mostrarSecao(secao) {
   document.querySelectorAll('main > section').forEach(s => s.style.display = 'none');
   const el = document.getElementById(`${secao}-section`);
   if (el) el.style.display = 'block';
 }
-
-// ================================
-// SALVAR PERFIL
-// ================================
 
 async function salvarPerfil(e) {
   e.preventDefault();
@@ -207,10 +183,6 @@ async function salvarPerfil(e) {
     btn.textContent = textoOriginal;
   }
 }
-
-// ================================
-// ALTERAR SENHA
-// ================================
 
 async function alterarSenha(e) {
   e.preventDefault();
@@ -254,10 +226,6 @@ async function alterarSenha(e) {
   }
 }
 
-// ================================
-// LOGOUT
-// ================================
-
 async function logout() {
   if (!confirm('Tem certeza que deseja sair?')) return;
 
@@ -268,10 +236,6 @@ async function logout() {
   localStorage.removeItem('token');
   window.location.href = './index.html';
 }
-
-// ================================
-// UTILITÁRIOS
-// ================================
 
 function atualizarDataHora() {
   const el = document.getElementById('dateTime');

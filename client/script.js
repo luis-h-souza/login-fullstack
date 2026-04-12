@@ -1,5 +1,4 @@
 (function () {
-  // Se já está logado, redirecionar para dashboard
   if (localStorage.getItem('token')) {
     window.location.href = './dashboard.html';
     return;

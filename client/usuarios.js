@@ -1,7 +1,3 @@
-// ================================
-// INICIALIZAÇÃO
-// ================================
-
 let todosUsuarios = [];
 let usuarioLogado = null;
 
@@ -19,10 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
     carregarProprioUsuario();
   }
 });
-
-// ================================
-// AUTENTICAÇÃO
-// ================================
 
 function parseJwt(token) {
   try {
@@ -49,10 +41,6 @@ function verificarAutenticacao() {
   document.getElementById('userEmail').textContent = decoded.email;
   return decoded;
 }
-
-// ================================
-// CARREGAR DADOS
-// ================================
 
 async function carregarTodosUsuarios() {
   const container = document.getElementById('tableContainer');
@@ -103,10 +91,6 @@ async function carregarProprioUsuario() {
     container.innerHTML = '<p class="form-message error">Erro ao conectar com o servidor.</p>';
   }
 }
-
-// ================================
-// RENDERIZAR TABELA
-// ================================
 
 function renderTabela(usuarios, comAcoes) {
   const container = document.getElementById('tableContainer');
@@ -188,10 +172,6 @@ function renderTabela(usuarios, comAcoes) {
     </div>`;
 }
 
-// ================================
-// AÇÕES DE GERENCIAMENTO
-// ================================
-
 async function desativarUsuario(id, nome) {
   if (!confirm(`Desativar a conta de "${nome}"?\n\nO usuário não poderá mais fazer login.`)) return;
 
@@ -240,10 +220,6 @@ async function deletarUsuario(id, nome) {
   }
 }
 
-// ================================
-// PESQUISA E EVENTOS
-// ================================
-
 function filtrarUsuarios(termo) {
   return todosUsuarios.filter(u =>
     String(u.id) === termo || u.email.toLowerCase().includes(termo)
@@ -282,10 +258,6 @@ function atualizarContador(exibindo, total) {
     : `${exibindo} de ${total} usuario${total !== 1 ? 's' : ''}`;
 }
 
-// ================================
-// TOAST DE FEEDBACK
-// ================================
-
 function mostrarToast(mensagem, tipo = 'info') {
   const anterior = document.querySelector('.toast-flutuante');
   if (anterior) anterior.remove();
@@ -298,20 +270,12 @@ function mostrarToast(mensagem, tipo = 'info') {
   setTimeout(() => { if (div.parentNode) div.remove(); }, 4000);
 }
 
-// ================================
-// LOGOUT
-// ================================
-
 async function logout() {
   if (!confirm('Tem certeza que deseja sair?')) return;
   try { await Api.logout(); } catch (_) { /* continuar mesmo com erro */ }
   localStorage.removeItem('token');
   window.location.href = './index.html';
 }
-
-// ================================
-// DATA/HORA
-// ================================
 
 function atualizarDataHora() {
   const el = document.getElementById('dateTime');
